@@ -1,0 +1,24 @@
+[user]
+	name = Gagandeep Singh
+	email = gagandeep.singh@branch.co
+	signingkey = /Users/gagan/.ssh/id_rsa.pub
+[alias]
+	co = checkout
+	st = status
+	po = push origin HEAD
+	df = diff
+	dfs = diff --staged
+	ci = commit
+	fo = fetch origin
+	br = branch
+   	pu = "!git pull \"$(git rev-parse --abbrev-ref HEAD)\""
+	cod = checkout development
+	com = checkout master
+        coma = checkout main
+        cos = checkout staging
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
