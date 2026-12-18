@@ -162,5 +162,8 @@ export PATH=/Users/gagan/.adaptive/bin/:$PATH
 
 alias cdb='cd ~/sources/branch/BranchServer/BranchServer'
 
+# Claude Code: Sonnet main session (uses the advisor agent for hard calls)
+alias cs="claude --model sonnet"
+
 # Secrets: not in git. See secrets.zsh.example.
 [ -f ~/.secrets.zsh ] && source ~/.secrets.zsh

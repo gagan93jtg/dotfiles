@@ -1,4 +1,8 @@
 {
+  "env": {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70"
+  },
   "permissions": {
     "allow": [
       "mcp__linear__*",
@@ -22,31 +26,39 @@
       "Read(**/.env.*)",
       "Read(**/secrets/**)",
       "Read(**/*.pem)",
-      "Write(**/.env)",
-      "Write(**/.env.*)",
-      "Write(**/secrets/**)",
-      "Write(**/*.pem)"
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/secrets/**)",
+      "Edit(**/*.pem)"
     ],
     "defaultMode": "bypassPermissions"
   },
   "model": "opus",
+  "disabledMcpjsonServers": [
+    "greptile"
+  ],
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
   "enabledPlugins": {
     "ruby-lsp@claude-plugins-official": true,
-    "slack@claude-plugins-official": true,
-    "ponytail@ponytail": true,
+    "slack@claude-plugins-official": false,
     "figma@claude-plugins-official": false,
-    "datadog@claude-plugins-official": true,
-    "datadops@anthropic-plugin-directory": true,
-    "codex@openai-codex": true,
-    "aws-core@claude-plugins-official": true
+    "datadog@claude-plugins-official": false,
+    "datadops@anthropic-plugin-directory": false,
+    "codex@openai-codex": false,
+    "aws-core@claude-plugins-official": false,
+    "tinker@synced": false,
+    "design@synced": false,
+    "product@synced": false,
+    "analytics@synced": false,
+    "branch-context@synced": false,
+    "scuba@synced": false,
+    "global@synced": false,
+    "slack-by-salesforce@synced": false
   },
   "extraKnownMarketplaces": {
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    },
     "openai-codex": {
       "source": {
         "source": "github",
@@ -60,8 +72,18 @@
   "skipWorkflowUsageWarning": true,
   "skipAutoPermissionPrompt": true,
   "voiceEnabled": false,
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
