@@ -1,0 +1,3 @@
+.secrets.zsh
+*.local
+.DS_Store
