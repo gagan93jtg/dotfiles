@@ -157,7 +157,6 @@ export PATH=~/.adaptive/bin/:$PATH
 export PATH="$HOME/.local/bin:$PATH"
 export PATH=~/.adaptive/bin/:$PATH
 
-# Added by codebase-memory-mcp install
 export PATH="/Users/gagan/.local/bin:$PATH"
 export PATH=/Users/gagan/.adaptive/bin/:$PATH
 
