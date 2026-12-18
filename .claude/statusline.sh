@@ -28,6 +28,7 @@ jq -r --arg last "$last" '
       (.effort.level // "default"),
       "ctx \(($c.total_input_tokens // 0) | k)/\(($c.context_window_size // 200000) | k) (\($c.used_percentage // 0 | floor)%)",
       "last \($last)",
+      (.prompt_cache as $p | if $p.hit_ratio == null then empty else "cache \($p.hit_ratio * 100 | floor)%\(if $p.warm == false then " cold" else "" end)\(if ($p.misses // 0) > 0 then " \($p.misses) miss" else "" end)" end),
       "session \(left(.rate_limits.five_hour; "%H:%M"))",
       "week \(left(.rate_limits.seven_day; "%d %b %H:%M"))"
     ]
